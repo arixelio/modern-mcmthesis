@@ -1,0 +1,36 @@
+name: Verify and build
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        typst: ['0.15.1', latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: ${{ matrix.typst }}
+      - name: Prepare the disposable runner
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python3 -B template/scripts/verify.py
+      - name: Build the tutorial and packages
+        if: github.event_name != 'pull_request' && matrix.typst == '0.15.1'
+        run: |
+          python3 -B template/scripts/package.py release
+          cd output/package
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && matrix.typst == '0.15.1'
+        with:
+          name: modern-mcmthesis-candidate
+          path: output/package/

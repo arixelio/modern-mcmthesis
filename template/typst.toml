@@ -1,0 +1,15 @@
+[package]
+name = "modern-mcmthesis"
+version = "1.0.0"
+entrypoint = "lib.typ"
+authors = ["Modern MCMThesis contributors"]
+license = "MIT"
+description = "A configurable paper template and starter project for MCM/ICM."
+categories = ["paper"]
+compiler = "0.15.1"
+keywords = ["MCM", "ICM", "mathematical modeling", "contest"]
+
+[template]
+path = "paper"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

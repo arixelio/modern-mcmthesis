@@ -1,0 +1,5 @@
+{
+  "tinymist.typstExtraArgs": ["--root", "${workspaceFolder}", "${workspaceFolder}/main.typ"],
+  "tinymist.exportPdf": "onSave",
+  "tinymist.outputPath": "$root/output/draft/main"
+}

@@ -1,0 +1,24 @@
+# Local builds and release bundles. Keep PDF figures in assets/.
+/output/
+/build/
+/dist/
+/.typst-cache/
+/*.pdf
+/*.zip
+/template/*.pdf
+/template/tests/*/*.pdf
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editor and OS files
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

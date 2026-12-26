@@ -1,0 +1,21 @@
+#let densities = (
+  relaxed:  (margin: 1in,   leading: 0.75em, spacing: 1.25em, above: 1.6em, gap: 1.2em),
+  balanced: (margin: 1in,   leading: 0.62em, spacing: 1.02em, above: 1.3em, gap: 1.0em),
+  compact:  (margin: 0.8in, leading: 0.52em, spacing: 0.80em, above: 1.0em, gap: 0.8em),
+)
+
+#let fonts = (body: "Libertinus Serif", heading: "Libertinus Serif",
+  code: "DejaVu Sans Mono", math: "New Computer Modern Math")
+#let sizes = (body: 12pt, title: 20pt, chapter: 16pt, section: 14pt,
+  subsection: 12pt, problem: 18pt, team: 15pt)
+
+#let theme(layout) = (
+  ..densities.at(layout.density),
+  sizes: sizes,
+  body: layout.font,
+  heading: layout.heading-font,
+  ink: rgb("1a1a1a"),
+  accent: black,
+  muted: rgb("404040"),
+  rule: rgb("aaaaaa"),
+)

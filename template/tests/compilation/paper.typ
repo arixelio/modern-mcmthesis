@@ -1,0 +1,36 @@
+#import "../../lib.typ": mcm
+
+#let input = sys.inputs
+#let case = input.at("case", default: "normal")
+#let layout = (
+  show-title: case != "hidden",
+  show-keywords: case != "hidden",
+  show-outline: case != "plain",
+  outline-depth: if case == "deep" { 3 } else { 2 },
+  density: input.at("density", default: "balanced"),
+  paper-size: input.at("size", default: "us-letter"),
+)
+#show: mcm.with(
+  mode: "contest",
+  contest: (
+    team: if case == "team" { "ABC" } else { "0012345" },
+    problem: if case == "problem" { "" } else { "D" },
+    year: if case == "year" { 2099 } else { 2027 },
+  ),
+  paper: (
+    title: [Transit Model],
+    keywords: if case == "empty" { () } else { ("trains", "reliability") },
+  ),
+  layout: if case == "typo" { (..layout, colour: true) } else { layout },
+  summary: if case == "comments" [
+    // Write a summary here.
+  ] else if case == "missing" { [] } else if case == "long" {
+    [Start of summary #pagebreak() End of summary]
+  } else { [Test summary.] },
+)
+
+= Network
+== Method
+=== Evidence
+This is the body.
+#if case == "extra" [#pagebreak() Continued.]
