@@ -35,8 +35,8 @@
   figure(kind: "mcm-listing", supplement: [Listing], numbering: "1",
     caption: if caption == none { [] } else { caption },
     frame(breakable: breakable, {
-      set par(justify: false, leading: 0.26em)
-      set block(spacing: 0.26em)
+      set par(justify: false, leading: 0.32em, spacing: 0.32em)
+      set block(spacing: 0pt)
       show raw.line: line => {
         set text(font: fonts.code, size: sizes.body, hyphenate: false)
         let row = {

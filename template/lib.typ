@@ -40,20 +40,39 @@
   set par(justify: true, leading: style.leading, spacing: style.spacing)
   set heading(numbering: "1.1")
   show heading: set text(font: style.heading, weight: "bold", hyphenate: false)
+  show heading: set par(justify: false, linebreaks: "optimized")
   show heading: set block(above: style.above, below: 0.73em)
   show heading.where(level: 1): set text(size: sizes.chapter, fill: style.accent)
   show heading.where(level: 2): set text(size: sizes.section)
   show heading.where(level: 3): set text(size: sizes.subsection)
   show math.equation: set text(font: fonts.math)
   show raw: set text(font: fonts.code, size: sizes.body)
+  show footnote.entry: set text(size: sizes.body)
+
+  // Indent prose even after headings and figures. Keep the wider spacing
+  // around blocks and leave structured content in its own alignment.
+  let prose(content) = {
+    let indent = cfg.layout.first-line-indent
+    set block(spacing: style.spacing)
+    set par(
+      first-line-indent: (amount: indent, all: true),
+      spacing: if indent == 0pt { style.spacing } else { style.leading + 0.12em },
+    )
+    let structured = selector(heading).or(
+      figure, table, list, enum, terms, bibliography, footnote.entry,
+      raw.where(block: true), quote.where(block: true),
+    )
+    show structured: set par(first-line-indent: 0pt)
+    content
+  }
   settings.update((team: cfg.contest.team, style: style, layout: cfg.layout, tools: ai-report))
   show: academic
-  sheet(cfg, style, summary)
+  sheet(cfg, style, prose(summary))
   pagebreak(weak: true)
   if cfg.layout.show-outline {
     contents(style, cfg.layout.outline-depth)
     pagebreak(weak: true)
   }
-  body
+  prose(body)
   report(ai-report, ai-title)
 }

@@ -9,6 +9,7 @@
 }
 
 #let letter(to: none, date: none, subject: none, closing: [Sincerely,], from: auto, body) = context {
+  set par(first-line-indent: 0pt)
   let author = signature(from)
   if not blank(date) { align(right, date) }
   if not blank(subject) { block(sticky: true, strong(subject)) }
@@ -24,6 +25,7 @@
 }
 
 #let memo(to: none, date: none, subject: none, from: auto, body) = context {
+  set par(first-line-indent: 0pt)
   let fields = ()
   for (key, value) in (([To], to), ([From], signature(from)), ([Date], date), ([Subject], subject)) {
     if not blank(value) { fields += (strong(key), value) }

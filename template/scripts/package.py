@@ -83,7 +83,9 @@ def stage(packages):
 def writing_tools(offline):
     recipes = (ROOT / "Justfile").read_text().split("\ntest:", 1)[0]
     yield Path("Justfile"), recipes.encode()
-    yield Path(".vscode/settings.json"), (ROOT / ".vscode/settings.json").read_bytes()
+    settings = ROOT / ".vscode/settings.json"
+    if settings.is_file() and not settings.is_symlink():
+        yield settings.relative_to(ROOT), settings.read_bytes()
     for name in ("paper.py", "check_pdf.py"):
         yield Path("template/scripts") / name, (TEMPLATE / "scripts" / name).read_bytes()
     if offline:

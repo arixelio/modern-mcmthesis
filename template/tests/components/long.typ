@@ -2,6 +2,10 @@
 #set page(width: 420pt, height: 305pt, margin: 24pt)
 #set heading(numbering: "1.1")
 #show: academic
+#block(height: 180pt)[Before chart]
+#figure(grid(columns: 1, row-gutter: 12pt, ..range(6).map(i => [Bar #i])),
+  kind: image, caption: [Whole chart])
+#pagebreak()
 = Long samples
 #let many = range(30).map(n => ("Item " + str(n), "42"))
 #notations(many)

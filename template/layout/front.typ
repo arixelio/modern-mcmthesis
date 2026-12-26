@@ -37,9 +37,10 @@
 
 #let contents(style, depth) = {
   align(center, text(font: style.heading, size: style.sizes.chapter, weight: "bold", fill: style.accent)[Contents])
-  v(17pt)
+  v(6pt)
+  set outline.entry(fill: repeat(gap: 0.3em, text(fill: style.muted, weight: "regular")[.]))
   show outline.entry.where(level: 1): set text(weight: "bold", fill: style.accent)
-  show outline.entry.where(level: 1): set block(above: 23pt)
-  show outline.entry.where(level: 2): set block(above: 11pt)
+  show outline.entry.where(level: 1): set block(above: style.above)
+  show outline.entry.where(level: 2): set block(above: style.leading)
   outline(title: none, depth: depth, indent: 1.6em)
 }

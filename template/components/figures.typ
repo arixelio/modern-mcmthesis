@@ -13,7 +13,7 @@
   let cells = items.pos()
   cells.first() = count(panels).update(0) + cells.first()
   figure(kind: image, caption: caption,
-    grid(columns: (1fr,) * columns, gutter: gutter, align: center, ..cells),
+    block(breakable: true, grid(columns: (1fr,) * columns, gutter: gutter, align: center, ..cells)),
   )
 }
 

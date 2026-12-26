@@ -12,12 +12,11 @@ For more examples of Typst markup, see @typst-docs.
 
 == Preparing your paper
 
-Replace the sample team, title, summary, chapters and appendix. Enable the
-letter or memo in `main.typ` if needed. If you used AI, record each tool in
-`sections/ai-report.typ`. Import `ai-cite` in the relevant chapter and
-cite the registered ID with a call such as `#ai-cite("editor")`. Keep
-`#ai-references()` in `main.typ` to list the tools.
-#code("typst compile --input mode=contest main.typ output/draft/main.pdf", lang: "sh")
+Replace all sample content and enable any required letter or memo in
+`main.typ`. Record AI use in `sections/ai-report.typ`. Import `ai-cite`
+where needed, cite each tool with its ID (e.g., `#ai-cite("editor")`),
+and keep `#ai-references()` in `main.typ`.
+#code("typst compile --input mode=contest main.typ \\\n  output/draft/main.pdf", lang: "sh")
 This checks the team number format, summary length and page count.
 Review the English text, anonymity, citations and problem requirements yourself.
 

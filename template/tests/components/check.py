@@ -17,12 +17,15 @@ def compile_pdf(filename="sample.typ", **options):
     return result.stdout
 
 
+def read_pages(filename, **options):
+    text = subprocess.check_output(
+        ["pdftotext", "-layout", "-", "-"], input=compile_pdf(filename, **options)
+    ).decode()
+    return [" ".join(page.split()) for page in text.split("\f") if page.strip()]
+
+
 def render(filename="sample.typ", **options):
-    text = subprocess.run(
-        ["pdftotext", "-layout", "-", "-"], input=compile_pdf(filename, **options), capture_output=True,
-        check=True,
-    ).stdout.decode()
-    return " ".join(text.split())
+    return " ".join(read_pages(filename, **options))
 
 
 def check():
@@ -51,7 +54,10 @@ def check():
     assert ("Compare Figure 2.1, Figure 2.1(a), Figure 2.1(b), Table 2.1, Listing 1, "
             "Figure 1.1, Figure 3.1") in chapter, chapter
 
-    long = render("long.typ")
+    pages = read_pages("long.typ")
+    assert any("Bar 0" in p and "Whole chart" in p for p in pages), pages[:2]
+    assert sum("PANEL" in p for p in pages) > 1
+    long = " ".join(pages)
     assert long.count("Meaning") > 1 and long.count("Route") > 1, long
     assert "sample-44" in long and long.count("FINISH") == 15, long
     assert long.count("PANEL") == 12

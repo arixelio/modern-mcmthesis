@@ -13,7 +13,8 @@ the first page. Quote the team number to preserve leading zeros.
 
 Include a chapter with `#include "sections/model.typ"` in `main.typ`.
 Start a heading with `=` and a subheading with `==`. Separate paragraphs
-with a blank line. Try strong text, emphasis and a list below.
+with a blank line. Adjust `layout.first-line-indent` in `config.typ`
+to change the indent, or set it to `0pt` to turn it off.
 #source(read("introduction.typ"))
 // demo
 *Decision.* Move bikes _before_ the first pickup.

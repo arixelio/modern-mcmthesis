@@ -6,7 +6,7 @@ Compile [main.typ](main.typ) at the repository root to read an English MCM/ICM t
 
 For a clean project, run `python3 -B template/scripts/package.py blank my-paper` or `just blank` from the repository. Open the new directory as your workspace. It includes a local library, draft configuration, empty summary and introduction, with no sample data. Existing directories are never overwritten.
 
-To explore the tutorial instead, stay in this repository. In VS Code, Tinymist uses `main.typ` as its entry point and exports `output/draft/main.pdf` on save. The Python alternative `python3 -B template/scripts/paper.py build` creates the directory automatically.
+To explore the tutorial, stay in this repository. Run `python3 -B template/scripts/paper.py build` to create `output/draft/main.pdf` and its parent directory. In an editor, preview `main.typ` to see the full layout.
 
 The example uses fonts bundled with Typst 0.15.1. Create the preview directory, then compile once or watch for changes.
 
@@ -30,7 +30,15 @@ typst watch main.typ output/draft/main.pdf
 Under @rush, each bike serves at most one rider.
 ```
 
-The `layout` dictionary in `config.typ` defaults to US Letter, two outline levels, continuous figure numbering and equation numbers for referenced displays. Adjust `paper-size`, `outline-depth`, `figure-numbering` and `equation-numbering` there. Typography and spacing defaults live in [theme.typ](template/styles/theme.typ). Build and watch use the configured mode. Submission always uses contest mode. After replacing the sample content, run the following checks.
+### Paragraphs and layout
+
+Separate paragraphs with a blank line. Summary and body paragraphs start with a `1.5em` indent (18 pt), including the first paragraph after a heading or figure. In [config.typ](config.typ), set `layout.first-line-indent` to `2em` for a deeper indent or `0pt` for flush-left paragraphs with more space between them. For a sentence that continues after a display equation, use `#par(first-line-indent: 0pt)[where $x$ is the number of bikes moved.]` for that paragraph.
+
+The `layout` dictionary defaults to US Letter, two outline levels, continuous figure numbering and equation numbers for referenced displays. Adjust `paper-size`, `outline-depth`, `figure-numbering` and `equation-numbering` there. Typography and spacing defaults live in [theme.typ](template/styles/theme.typ).
+
+### Check your paper
+
+Build and watch use the configured mode. Submission always uses contest mode. After replacing the sample content, run the following checks.
 
 ```sh
 typst compile --input mode=contest main.typ output/draft/main.pdf

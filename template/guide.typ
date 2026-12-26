@@ -4,8 +4,7 @@
   stroke: (left: 1.5pt + luma(110)), above: 10pt, below: 10pt,
   {
     set par(leading: 0.32em, justify: false)
-    show raw: set text(size: 10.5pt)
-    raw(src.trim(), lang: lang, block: true)
+    raw(src.trim(at: std.end).trim("\n", at: std.start), lang: lang, block: true)
   },
 )
 

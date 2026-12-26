@@ -1,4 +1,4 @@
-#import "rules/2027.typ": rules
+#import "../core/config.typ": rules-for
 
 // Page N starts the report, so N-1 is the solution length even if the
 // preceding paragraph or bibliography has already forced a page break.
@@ -9,6 +9,7 @@
 }
 
 #let issues-for(config, tools) = {
+  let rules = rules-for(config.contest.year)
   let issues = config.issues
   let summary = query(<mcm-summary-end>)
   if summary.len() > 0 and summary.first().location().page() > rules.summary-pages {

@@ -13,6 +13,7 @@
   layout: (
     paper-size: "us-letter", // or "a4"
     density: "balanced", // "relaxed" / "balanced" / "compact"
+    first-line-indent: 1.5em, // 0pt for flush-left paragraphs
     show-title: true,
     show-keywords: true,
     show-outline: true,

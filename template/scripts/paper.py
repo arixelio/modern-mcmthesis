@@ -21,6 +21,8 @@ def main():
             ["typst", "eval", '{import "config.typ": config; config.contest.team}'], cwd=ROOT))
         if not isinstance(team, str) or not re.fullmatch("[0-9]+", team):
             parser.error("Set contest.team to a string of digits in config.typ.")
+        if set(team) == {"0"}:
+            parser.error("Replace the placeholder contest.team in config.typ with the registered team number.")
         filename = ROOT / "output/submission" / (team + ".pdf")
     if args.action == "check":
         if not filename.is_file():

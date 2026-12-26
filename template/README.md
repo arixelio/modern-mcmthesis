@@ -14,6 +14,8 @@ typst watch main.typ output/draft/main.pdf
 4. Store figures, tables and code under `assets/`. Cite entries from `references.bib` with `@key`.
 5. Record actual AI use in `sections/ai-report.typ`. Cite each tool with `#ai-cite("id")` and keep `#ai-references()`.
 
+Separate paragraphs with a blank line. Summary and body paragraphs have a `1.5em` first-line indent, including after headings. Set `layout.first-line-indent` in `config.typ` to `0pt` for flush-left paragraphs with extra spacing.
+
 Run `typst compile --input mode=contest main.typ output/draft/main.pdf` and review anonymity, language and problem requirements.
 
 ## ZIP only

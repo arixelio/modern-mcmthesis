@@ -2,9 +2,8 @@
 
 = From CSV to a table
 
-Each row of `assets/tables/transfers.csv` represents one transfer.
-The two middle columns count successful pickups by station. The last
-column adds them together. Compare the raw file with the table below.
+Each row of `assets/tables/transfers.csv` gives the transfer size,
+pickups at East and West, and total pickups.
 #code(read("../assets/tables/transfers.csv"), lang: "csv")
 
 Pass the cells from `csv` to `data-table`. It takes the first row as a

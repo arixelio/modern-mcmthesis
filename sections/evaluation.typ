@@ -2,9 +2,8 @@
 
 = Plotting results
 
-Wrap the chart in `figure` to add a caption and label. The plotting
-function lives in `assets/figures/pickups.typ`. Skip the header with
-`slice(1)` so the chart and table share the same observations.
+Use `figure` to add a caption and label. Pass the same rows to the chart
+and table, skipping the CSV header with `slice(1)` for the chart.
 #source(read("evaluation.typ"))
 // demo
 #import "../assets/figures/pickups.typ": pickups
@@ -15,9 +14,8 @@ function lives in `assets/figures/pickups.typ`. Skip the header with
 ) <pickups>
 // demo
 
-The longest bar in @pickups corresponds to three bikes. To use your own
-plot, save it under `assets/figures/` and replace the call to `pickups`
-with `image("../assets/figures/map.png", width: 80%)`.
+The longest bar in @pickups represents three bikes. To use a map instead,
+replace the call to `pickups` with `image("../assets/figures/map.png", width: 80%)`.
 
 == A change in demand
 

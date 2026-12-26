@@ -10,6 +10,8 @@
   density: input.at("density", default: "balanced"),
   paper-size: input.at("size", default: "us-letter"),
 )
+#let indents = (flush: 0pt, wide: 2em, negative: -1em, unitless: 2)
+#if case in indents { layout.first-line-indent = indents.at(case) }
 #show: mcm.with(
   mode: "contest",
   contest: (
@@ -33,4 +35,14 @@
 == Method
 === Evidence
 This is the body.
+
+Second paragraph. \
+Continuation line.
+
+- Item one.
+
+- Item two.
+
+#figure([Chart], caption: [Illustration.])
+After the figure.
 #if case == "extra" [#pagebreak() Continued.]

@@ -69,7 +69,7 @@
 #let statement(it) = block(width: 100%, breakable: true)[
   #set align(left)
   #strong[
-    #it.supplement #it.counter.display(it.numbering).#if it.caption != none [ #it.caption.body]
+    #it.supplement #it.counter.display(it.numbering)#if it.caption != none [ (#it.caption.body)].
   ]
   #it.body
 ]
@@ -97,10 +97,9 @@
   show figure.where(kind: table): set block(breakable: true)
   show figure.where(kind: "mcm-algorithm"): set block(breakable: true)
   show figure.where(kind: "mcm-listing"): set block(breakable: true)
-  // A panel group can break between rows, but a single panel and caption
-  // should always stay on the same page.
+  // Panel groups opt into pagination. A standalone grid can be a single chart.
   show figure.where(kind: image): it => {
-    set block(breakable: true) if it.body.func() == grid
+    set block(breakable: true) if it.body.func() == block and it.body.at("breakable", default: false)
     it
   }
   show figure.where(kind: table): set figure.caption(position: top)

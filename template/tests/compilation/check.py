@@ -2,6 +2,7 @@
 from pathlib import Path
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = "tests/compilation/paper.typ"
@@ -25,6 +26,24 @@ class PaperTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr.decode())
         self.assertEqual(result.stderr, b"")
         return result.stdout
+
+    def test_paragraph_positions(self):
+        def positions(case):
+            pdf = self.render(case=case)
+            xml = subprocess.check_output(["pdftotext", "-bbox", "-", "-"], input=pdf)
+            words = ET.fromstring(xml).findall(".//{*}word")
+            return {w.text: float(w.get("xMin")) for w in words}
+
+        flush = positions("flush")
+        margin = flush["Keywords"]
+        for case, indent in (("normal", 18), ("wide", 24), ("flush", 0)):
+            with self.subTest(case=case):
+                left = flush if case == "flush" else positions(case)
+                for word in ("Test", "This", "Second", "After"):
+                    self.assertAlmostEqual(left[word] - margin, indent, places=2, msg=word)
+                self.assertAlmostEqual(left["Continuation"], margin, places=2)
+                for word in ("Keywords", "Item", "Figure", "Chart", "Network"):
+                    self.assertAlmostEqual(left[word], flush[word], places=2, msg=word)
 
     def test_summary_and_counter(self):
         for case, total in (("plain", 2), ("normal", 3), ("extra", 4)):
@@ -70,6 +89,8 @@ class PaperTests(unittest.TestCase):
             (dict(case="missing"), "summary"), (dict(case="typo"), "layout.colour"),
             (dict(case="long"), "1 page"), (dict(density="dense"), "layout.density"),
             (dict(size="a3"), "layout.paper-size"),
+            (dict(case="negative"), "layout.first-line-indent"),
+            (dict(case="unitless"), "layout.first-line-indent"),
         ):
             with self.subTest(option=option):
                 result = compile_pdf(**option)

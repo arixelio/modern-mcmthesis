@@ -1,5 +1,9 @@
 #import "../styles/theme.typ": fonts
 #import "../contest/rules/2027.typ": rules
+#import "../contest/rules/2025.typ": rules as rules-2025
+
+// Keep 2027 as the default and apply archived rules only by explicit year.
+#let rules-for(year) = if year == rules-2025.year { rules-2025 } else { rules }
 
 #let defaults = (
   contest: (year: rules.year, team: "", problem: ""),
@@ -7,6 +11,7 @@
   layout: (
     paper-size: "us-letter",
     density: "balanced",
+    first-line-indent: 1.5em,
     show-title: true,
     show-keywords: true,
     show-outline: true,
@@ -51,6 +56,8 @@
   assert(layout.paper-size in ("us-letter", "a4"), message: "layout.paper-size must be us-letter or a4")
   assert(layout.density in ("relaxed", "balanced", "compact"),
     message: "layout.density must be relaxed, balanced or compact")
+  assert(layout.first-line-indent.abs >= 0pt and layout.first-line-indent.em >= 0,
+    message: "layout.first-line-indent must be a nonnegative length")
   assert(layout.outline-depth in (1, 2, 3), message: "layout.outline-depth must be 1, 2 or 3")
   assert(layout.equation-numbering in ("referenced", "all", "none"),
     message: "layout.equation-numbering must be referenced, all or none")
@@ -61,9 +68,10 @@
   assert(summary == none or type(summary) in (content, str), message: "summary must be text or content")
 
   let issues = ()
-  if contest.year != rules.year { issues.push("contest.year must be 2027") }
+  let active-rules = rules-for(contest.year)
+  if contest.year != active-rules.year { issues.push("contest.year must be 2025 or 2027") }
   if not contest.team.contains(regex("^[0-9]+$")) { issues.push("contest.team must contain digits only") }
-  if contest.problem not in rules.problems { issues.push("contest.problem must be A to F") }
+  if contest.problem not in active-rules.problems { issues.push("contest.problem must be A to F") }
   if blank(summary) {
     issues.push("summary is missing")
   }

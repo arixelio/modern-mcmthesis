@@ -65,6 +65,7 @@
   // Query this marker instead of relying on the title or a manual end label.
   [#metadata(true) <mcm-ai-start>]
   set heading(numbering: none, outlined: false)
+  set par(spacing: 0.65em, leading: 0.48em, justify: false)
   heading(level: 1, title)
   for (i, tool) in tools.enumerate() {
     [#heading(level: 2)[#str(i+1). #tool.name (#tool.version)] #tool-label(tool.id)]
