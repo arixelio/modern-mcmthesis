@@ -56,7 +56,8 @@ def check_info(report, info):
 
 def check_text(report, text, team):
     pages = text.removesuffix("\f").split("\f")
-    total = None
+    # The unnumbered Summary Sheet counts as page one.
+    total = 1 if len(pages) == 1 else None
     if team == "0012345":
         report.errors.append("Replace the example team number in config.typ.")
     flat = " ".join(text.replace("\u00ad", "").split())
@@ -73,7 +74,7 @@ def check_text(report, text, team):
         # Require the three-column header on the sheet, a single-line header later.
         head = " ".join(lines[:6 if n == 1 else 1])
         if n == 1:
-            ident = re.search(r"Team Control Number.*?\b(\d+)\b(?=.*\bPage 1 of)", head)
+            ident = re.search(r"Team Control Number.*?\b(\d+)\b", head)
             if "Summary Sheet" not in head or "Problem Chosen" not in head:
                 report.errors.append("First page is missing the Summary Sheet header.")
             if "Your Paper Title" in page or "Typst for MCM/ICM" in page:
@@ -81,18 +82,18 @@ def check_text(report, text, team):
             if re.search(r"(?m)^\s*Draft\s+(?:contest\.|summary |Keep the summary|Solution:|Place ai-|Missing AI)", page):
                 report.errors.append("Draft diagnostics are visible in the PDF.")
         else:
-            ident = re.search(r"Team\s*#\s*(\d+)", head)
+            ident = re.search(r"\bTeam(?:\s*#\s*|\s+)(\d+)\b", head)
+            match = re.search(r"\bPage\s+(\d+)(?:\s+of\s+(\d+))?\b", head)
+            if n == 2 and match and match[2]:
+                total = int(match[2])
+                if not 2 <= total <= min(25, len(pages)):
+                    report.errors.append(f"Solution has {total} pages. Limit is 25 and file has {len(pages)}.")
+            if (not match or int(match[1]) != n or total is None
+                    or match[2] != (str(total) if n <= total else None)):
+                report.errors.append(f"Page header or denominator incorrect on page {n}.")
         if not ident or ident[1] != team:
             actual = ident[1] if ident else "missing"
             report.errors.append(f"Team header on page {n}: expected {team}, found {actual}.")
-        match = re.search(r"\bPage\s+(\d+)(?:\s+of\s+(\d+))?\b", head)
-        if n == 1 and match and match[2]:
-            total = int(match[2])
-            if not 1 <= total <= min(25, len(pages)):
-                report.errors.append(f"Solution has {total} pages. Limit is 25 and file has {len(pages)}.")
-        if (not match or int(match[1]) != n or total is None
-                or match[2] != (str(total) if n <= total else None)):
-            report.errors.append(f"Page header or denominator incorrect on page {n}.")
         if re.search(r"\b(?:TODO|FIXME|TBD)\b|insert (?:your|the) (?:exact|complete)", page, re.I):
             report.warnings.append(f"Check possible placeholder on page {n}.")
         if re.search(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b", page):

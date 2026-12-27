@@ -28,7 +28,9 @@ class Boundary(unittest.TestCase):
                 self.assertEqual(len(p), 27)
                 for i, page in enumerate(p, start=1):
                     self.assertIn("0076543", page[:140])
-                    if i <= 25:
+                    if i == 1:
+                        self.assertNotIn("Page 1", page[:140])
+                    elif i <= 25:
                         self.assertIn(f"Page {i} of 25", page[:140])
                     else:
                         self.assertIn(f"Page {i}", page[:60])
@@ -43,7 +45,9 @@ class Boundary(unittest.TestCase):
             for n in (1, 2, 25):
                 p = self.pages("plain", n, size=size)
                 self.assertEqual(len(p), n)
-                self.assertIn(f"Page {n} of {n}", p[-1])
+                self.assertNotIn("Page 1", p[0])
+                if n > 1:
+                    self.assertIn(f"Page {n} of {n}", p[-1])
                 self.assertNotIn("Report on Use", p[-1])
 
     def test_invalid(self):

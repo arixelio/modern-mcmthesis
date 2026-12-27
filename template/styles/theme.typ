@@ -5,9 +5,9 @@
 )
 
 #let fonts = (body: "Libertinus Serif", heading: "Libertinus Serif",
-  code: "DejaVu Sans Mono", math: "New Computer Modern Math")
+  header: "DejaVu Sans Mono", code: "DejaVu Sans Mono", math: "New Computer Modern Math")
 #let sizes = (body: 12pt, title: 20pt, chapter: 16pt, section: 14pt,
-  subsection: 12pt, problem: 18pt, team: 15pt)
+  subsection: 12pt, problem: 20pt, team: 20pt)
 
 #let theme(layout) = (
   ..densities.at(layout.density),
@@ -17,5 +17,5 @@
   ink: rgb("1a1a1a"),
   accent: black,
   muted: rgb("404040"),
-  rule: rgb("aaaaaa"),
+  rule: black,
 )

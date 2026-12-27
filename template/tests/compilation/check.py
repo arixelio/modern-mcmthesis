@@ -51,7 +51,10 @@ class PaperTests(unittest.TestCase):
                 pages = read_pages(self.render(case=case))
                 self.assertEqual(len(pages), total)
                 for number, page in enumerate(pages, 1):
-                    self.assertIn(f"Page {number} of {total}", page[:150])
+                    if number == 1:
+                        self.assertNotIn("Page 1", page[:150])
+                    else:
+                        self.assertTrue(page.startswith(f"Team 0012345 Page {number} of {total}"), page[:80])
                     self.assertIn("0012345", page[:150])
                 for word in ("Problem Chosen", "2027", "Summary Sheet", "Transit Model",
                              "Test summary.", "Keywords", "trains", "reliability"):
@@ -120,6 +123,11 @@ class PaperTests(unittest.TestCase):
                                 cwd=ROOT.parent, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr.decode())
         self.assertTrue(result.stdout.startswith(b"%PDF"))
+
+    def test_references_heading(self):
+        pages = read_pages(self.render(case="references"))
+        self.assertIn("References", pages[1])
+        self.assertIn("References [1]", " ".join(pages[2:]))
 
     def test_comments_are_not_a_summary(self):
         self.assertIn("summary is missing", read_pages(self.render(case="comments", mode="draft"))[0])

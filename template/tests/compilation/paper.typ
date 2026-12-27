@@ -45,4 +45,8 @@ Continuation line.
 
 #figure([Chart], caption: [Illustration.])
 After the figure.
+#if case == "references" [
+  See @sample.
+  #bibliography(bytes("@book{sample, title={Sample Title}}"), style: "ieee")
+]
 #if case == "extra" [#pagebreak() Continued.]

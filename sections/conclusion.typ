@@ -22,5 +22,5 @@ Review the English text, anonymity, citations and problem requirements yourself.
 
 // Include the bibliography when previewing this chapter by itself.
 #context if query(<mcm-summary-end>).len() == 0 {
-  bibliography("../references.bib", style: "ieee")
+  bibliography("../references.bib", title: [References], style: "ieee")
 }

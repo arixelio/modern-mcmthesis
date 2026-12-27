@@ -32,13 +32,14 @@
   set page(
     paper: cfg.layout.paper-size,
     margin: style.margin,
-    header-ascent: 26%,
+    header-ascent: 32%,
     header: header(cfg.contest.team, style),
     footer: check-front(cfg, style, ai-report),
   )
   set text(font: style.body, lang: "en", size: sizes.body, fill: style.ink, hyphenate: true)
   set par(justify: true, leading: style.leading, spacing: style.spacing)
   set heading(numbering: "1.1")
+  set bibliography(title: [References])
   show heading: set text(font: style.heading, weight: "bold", hyphenate: false)
   show heading: set par(justify: false, linebreaks: "optimized")
   show heading: set block(above: style.above, below: 0.73em)

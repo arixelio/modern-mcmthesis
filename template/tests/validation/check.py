@@ -32,6 +32,12 @@ class Checks(unittest.TestCase):
             self.assertEqual(report.errors, [])
             self.assertFalse(report.incomplete)
 
+    def test_summary_only(self):
+        document = pdf("--input", "case=plain", "--input", "pages=1")
+        report = inspect_pdf(document, "0076543.pdf", "0076543")
+        self.assertEqual(report.errors, [])
+        self.assertIn("Solution 1 pages, additional report 0 pages.", report.facts)
+
     def test_reject_tutorial_title(self):
         document = pdf(code=b'''#import "lib.typ": mcm
 #show: mcm.with(

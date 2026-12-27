@@ -1,22 +1,21 @@
-#import "../contest/validation.typ": solution-pages
-
 #let sheet(config, style, summary) = {
   let (team, problem, year) = config.contest
   let (title, keywords) = config.paper
+  // The sheet starts in the space reserved for running headers on later pages.
+  v(43pt - style.margin)
   {
     set text(font: style.heading, fill: style.accent, hyphenate: false)
-    set par(justify: false)
-    grid(
-      columns: (1fr, 1fr, 1fr), align: center + top,
-      [*Problem Chosen* #v(6pt) #text(style.sizes.problem, weight: "bold", problem)],
-      [*#year* \ *MCM/ICM* \ *Summary Sheet*],
-      [*Team Control Number* #v(2pt) #text(style.sizes.team, weight: "bold", team) \
-       Page 1 of #context solution-pages()],
+    set par(justify: false, leading: 0.54em)
+    block(width: 100%, inset: (bottom: 8pt), stroke: (bottom: 1.5pt + style.rule),
+      above: 0pt, below: 14pt,
+      grid(
+        columns: (1fr, 1fr, 1fr), align: center + top,
+        grid(row-gutter: 9pt, [*Problem Chosen*], text(style.sizes.problem, problem)),
+        [*#year* \ *MCM/ICM* \ *Summary Sheet*],
+        grid(row-gutter: 9pt, [*Team Control Number*], text(style.sizes.team, team)),
+      ),
     )
   }
-  v(4pt)
-  line(length: 100%, stroke: 1pt + style.accent)
-  v(14pt)
   if config.layout.show-title and title not in (none, [], "") {
     align(center, {
       set par(justify: false)
