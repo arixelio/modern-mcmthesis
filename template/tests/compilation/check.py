@@ -27,6 +27,16 @@ class PaperTests(unittest.TestCase):
         self.assertEqual(result.stderr, b"")
         return result.stdout
 
+    def test_custom_fonts(self):
+        pdf = self.render(case="fonts")
+        fonts = subprocess.check_output(["pdffonts", "-"], input=pdf)
+        self.assertIn(b"NewCM", fonts)
+        self.assertNotIn(b"DejaVu", fonts)
+        self.assertNotIn(b"Libertinus", fonts)
+        invalid = compile_pdf(case="bad-font")
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn(b"layout.fonts.code", invalid.stderr)
+
     def test_paragraph_positions(self):
         def positions(case):
             pdf = self.render(case=case)

@@ -37,8 +37,9 @@
     frame(breakable: breakable, {
       set par(justify: false, leading: 0.32em, spacing: 0.32em)
       set block(spacing: 0pt)
-      show raw.line: line => {
-        set text(font: fonts.code, size: sizes.body, hyphenate: false)
+      show raw.line: line => context {
+        let style = settings.get().at("style", default: (:))
+        set text(font: style.at("code", default: fonts.code), size: sizes.body, hyphenate: false)
         let row = {
           show regex("\\S+"): token => {
             // Inline boxes allow line breaks within long tokens without

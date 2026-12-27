@@ -1,4 +1,4 @@
-#import "../../lib.typ": mcm
+#import "../../lib.typ": mcm, listing
 
 #let input = sys.inputs
 #let case = input.at("case", default: "normal")
@@ -10,6 +10,16 @@
   density: input.at("density", default: "balanced"),
   paper-size: input.at("size", default: "us-letter"),
 )
+#if case == "fonts" {
+  layout.fonts = (
+    body: ("New Computer Modern", "Libertinus Serif"),
+    heading: "New Computer Modern",
+    header: "New Computer Modern",
+    code: "New Computer Modern",
+    math: "New Computer Modern Math",
+  )
+}
+#if case == "bad-font" { layout.fonts = (code: ("Valid", "")) }
 #let indents = (flush: 0pt, wide: 2em, negative: -1em, unitless: 2)
 #if case in indents { layout.first-line-indent = indents.at(case) }
 #show: mcm.with(
@@ -50,3 +60,8 @@ After the figure.
   #bibliography(bytes("@book{sample, title={Sample Title}}"), style: "ieee")
 ]
 #if case == "extra" [#pagebreak() Continued.]
+
+#if case == "fonts" [
+  Inline `code` and $a+b$.
+  #listing("sample")
+]

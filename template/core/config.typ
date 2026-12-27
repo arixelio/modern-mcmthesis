@@ -16,8 +16,7 @@
     show-keywords: true,
     show-outline: true,
     outline-depth: 2,
-    font: fonts.body,
-    heading-font: fonts.heading,
+    fonts: fonts,
     equation-numbering: "referenced",
     figure-numbering: "continuous",
   ),
@@ -29,7 +28,16 @@
   for (key, value) in values {
     let path = group + "." + key
     assert(key in base, message: "Unknown option " + path)
-    if group == "paper" and key == "title" {
+    if group == "layout" and key == "fonts" {
+      assert(type(value) == dictionary, message: path + " must be a dictionary")
+      for (role, family) in value {
+        let option = path + "." + role
+        assert(role in fonts, message: "Unknown option " + option)
+        let families = if type(family) == array { family } else { (family,) }
+        assert(families.len() > 0 and families.all(f => type(f) == str and f.trim() != ""),
+          message: option + " must be a nonempty font family or list of families")
+      }
+    } else if group == "paper" and key == "title" {
       assert(value == none or type(value) in (content, str), message: path + " must be text or content")
     } else {
       assert(type(value) == type(base.at(key)), message: path + " must be " + str(type(base.at(key))))

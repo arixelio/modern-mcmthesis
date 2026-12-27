@@ -20,7 +20,14 @@
     outline-depth: 2,
     equation-numbering: "referenced", // "all" / "none"
     figure-numbering: "continuous", // or "chapter"
-    // Optional sans-serif headings with a local font.
-    // heading-font: "Liberation Sans",
+    // Font family names from `typst fonts`. Use a tuple for fallbacks.
+    fonts: (
+      body: "STIX Two Text",
+      heading: "STIX Two Text",
+      contents: "STIX Two Text",
+      header: "Liberation Sans",
+      code: "Liberation Mono",
+      math: "STIX Two Math",
+    ),
   ),
 )

@@ -8,7 +8,7 @@ For a clean project, run `python3 -B template/scripts/package.py blank my-paper`
 
 To explore the tutorial, stay in this repository. Run `python3 -B template/scripts/paper.py build` to create `output/draft/main.pdf` and its parent directory. In an editor, preview `main.typ` to see the full layout.
 
-The example uses fonts bundled with Typst 0.15.1. Create the preview directory, then compile once or watch for changes.
+The example uses [STIX Two Text and Math](https://github.com/stipub/stixfonts) and [Liberation Sans and Mono](https://github.com/liberationfonts/liberation-fonts), both under the SIL Open Font License. For bundled fonts only, comment out the active `fonts` block in `config.typ`. Create the preview directory, then compile once or watch for changes.
 
 ```sh
 mkdir -p output/draft
@@ -29,6 +29,12 @@ typst watch main.typ output/draft/main.pdf
 #assumption[No bikes return during the morning rush.] <rush>
 Under @rush, each bike serves at most one rider.
 ```
+
+### Custom fonts
+
+In `config.typ`, set `layout.fonts` using `body` for body text, `heading` for titles and headings, `contents` for the contents title, `header` for running headers, `code` for raw text and listings, and `math` for equations. Choose a math font with OpenType math support. Each option accepts a family name or an ordered list such as `body: ("Times New Roman", "Libertinus Serif")`. Omitted options keep their own defaults.
+
+Run `typst fonts` to find family names. For local files in `assets/fonts`, use `typst fonts --font-path assets/fonts` and `typst compile --font-path assets/fonts main.typ output/draft/main.pdf`. Pass the same flag to `typst watch`.
 
 ### Paragraphs and layout
 

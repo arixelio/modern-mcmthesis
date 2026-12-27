@@ -46,8 +46,8 @@
   show heading.where(level: 1): set text(size: sizes.chapter, fill: style.accent)
   show heading.where(level: 2): set text(size: sizes.section)
   show heading.where(level: 3): set text(size: sizes.subsection)
-  show math.equation: set text(font: fonts.math)
-  show raw: set text(font: fonts.code, size: sizes.body)
+  show math.equation: set text(font: style.math)
+  show raw: set text(font: style.code, size: sizes.body)
   show footnote.entry: set text(size: sizes.body)
 
   // Indent prose even after headings and figures. Keep the wider spacing

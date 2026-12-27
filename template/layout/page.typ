@@ -1,10 +1,9 @@
 #import "../contest/validation.typ": solution-pages, issues-for
-#import "../styles/theme.typ": fonts
 
 #let header(team, style) = context {
   let n = counter(page).get().first()
   if n > 1 {
-    set text(font: fonts.header, fill: style.accent, size: style.sizes.body,
+    set text(font: style.header, fill: style.accent, size: style.sizes.body,
       tracking: -0.06em, spacing: 0.35em)
     let total = solution-pages()
     block(width: 100%, inset: (bottom: 4pt), stroke: (bottom: 0.4pt + style.rule),

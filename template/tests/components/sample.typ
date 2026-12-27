@@ -3,7 +3,7 @@
 #import "../../styles/theme.typ": theme
 #let layout = (
   density: "balanced",
-  font: "Libertinus Serif", heading-font: "Libertinus Serif",
+  fonts: (:),
   equation-numbering: sys.inputs.at("math", default: "referenced"),
   figure-numbering: sys.inputs.at("fig", default: "continuous"),
 )
