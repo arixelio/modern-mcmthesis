@@ -117,17 +117,6 @@ class PaperTests(unittest.TestCase):
             if case == "long":
                 self.assertIn("End of summary", pages[1])
 
-    def test_tutorial_previews(self):
-        # A team's own chapters can legitimately refer to other chapters.
-        for section in (ROOT.parent / "sections").glob("*.typ"):
-            if '"../template/guide.typ"' not in section.read_text(encoding="utf-8"):
-                continue
-            with self.subTest(section=section.name):
-                result = subprocess.run(["typst", "compile", "--root", ".", section, "-"],
-                                        cwd=ROOT.parent, capture_output=True)
-                self.assertEqual(result.returncode, 0, result.stderr.decode())
-                self.assertEqual(result.stderr, b"")
-
     def test_root_paper(self):
         result = subprocess.run(["typst", "compile", "main.typ", "-"],
                                 cwd=ROOT.parent, capture_output=True)

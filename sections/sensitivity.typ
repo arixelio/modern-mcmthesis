@@ -1,22 +1,9 @@
-#import "../template/guide.typ": source, code
+= Sensitivity analysis
 
-= From CSV to a table
+== Truck capacity
 
-Each row of `assets/tables/transfers.csv` gives the transfer size,
-pickups at East and West, and total pickups.
-#code(read("../assets/tables/transfers.csv"), lang: "csv")
+For an integer truck capacity $c$ between zero and ten, the best transfer is $min(c, 8)$. Each additional space up to eight prevents one missed pickup in the worst case. At capacity six, 32 riders are guaranteed a bicycle. At capacity eight, the guarantee reaches 34. Loading ten bicycles would expose B to eight missed pickups when only 14 riders choose A.
 
-Pass the cells from `csv` to `data-table`. It takes the first row as a
-header. Data rows count from one, so `(4,)` highlights the three-bike plan.
-Keep the comma in a single-item array.
-#source(read("sensitivity.typ"))
-// demo
-#import "../imports.typ": data-table
-#data-table(csv("../assets/tables/transfers.csv"),
-  caption: [Pickups by transfer size.],
-  highlight: (4,), source: [Simulated demand.],
-)
-// demo
+== Demand uncertainty
 
-Compare the last two rows of the table. Moving a fourth bike serves no
-additional rider at East and costs West one pickup.
+If requests at A range from 16 to 24, the midpoint remains 20. Moving eight bicycles now guarantees 36 pickups. If the entire original interval shifts two riders toward A, becoming 16 to 28, the midpoint rises to 22. Moving ten bicycles restores the original guarantee of 34 pickups.

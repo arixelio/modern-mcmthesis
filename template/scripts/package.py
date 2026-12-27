@@ -48,7 +48,6 @@ def library():
 def paper(offline=False):
     yield Path("LICENSE"), (TEMPLATE / "LICENSE-MIT-0").read_bytes()
     yield Path("README.md"), (TEMPLATE / "README.md").read_bytes()
-    yield Path("template/guide.typ"), (TEMPLATE / "guide.typ").read_bytes()
     for name in ("main.typ", "config.typ", "imports.typ", "references.bib"):
         if name == "references.bib" and not (ROOT / name).exists():
             continue
@@ -152,7 +151,7 @@ def release(dest):
                             cwd=ROOT, capture_output=True)
     if result.returncode or result.stderr:
         raise SystemExit(result.stderr.decode())
-    (dest / "tutorial.pdf").write_bytes(result.stdout)
+    (dest / "paper.pdf").write_bytes(result.stdout)
     starter(dest / f"{NAME}-{VERSION}.zip")
     starter(dest / f"{NAME}-{VERSION}-offline.zip", offline=True)
     stage(dest / "packages")

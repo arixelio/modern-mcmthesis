@@ -1,29 +1,15 @@
-#import "../template/guide.typ": source
+= Model formulation and solution <model>
 
-= Comparing transfers
+== Shortage at each station
 
-Describe inputs and outputs with `algorithm`. A leading `+` numbers each step.
-Use inline math to name the objective $S(x)$ in each step.
-#source(read("model.typ"))
-// demo
-#import "../imports.typ": algorithm
-#algorithm(title: [Select a transfer],
-  input: [Truck capacity of four bikes],
-  output: [Smallest optimal transfer],
-)[
-  + For each $x$ from 0 to 4, compute $S(x)$.
-  + Keep the first $x$ with the largest $S(x)$.
-] <search>
-// demo
+If $d > s$, station A turns away $d - s$ riders. If $d < s$, station B faces the same imbalance in the opposite direction. Adding the two nonnegative shortages gives
 
-== Including code
+$ L(x,d) = max(d-s, 0) + max(s-d, 0) = abs(d-s). $ <loss>
 
-The path in `read` is relative to this chapter. Setting `end: 2` shows only
-the first two lines. The appendix includes the whole file. Typst reads
-the file without running Python.
-#source(read("model.typ"), index: 1)
-// demo
-#import "../imports.typ": listing
-#listing(read("../assets/code/transfer.py"),
-  lang: "python", end: 2, caption: [Pickup count.])
-// demo
+== Optimal transfer
+
+For any fixed stock, the largest distance in @loss occurs at an endpoint. The worst-case loss is therefore
+
+$ W(x) = max(s-14, 26-s) = 6 + abs(x-8). $ <worst>
+
+The absolute value in @worst vanishes only at $x = 8$. This transfer is feasible and leaves six missed pickups in either extreme scenario. No allocation can improve on six because the endpoints are twelve requests apart.

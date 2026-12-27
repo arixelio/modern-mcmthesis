@@ -1,14 +1,14 @@
 // Replace the example values. Keep the team number in quotes.
 #let config = (
-  mode: "draft",
+  mode: "contest",
   contest: (
     year: 2027,
     team: "0012345",
     problem: "A",
   ),
   paper: (
-    title: [Typst for MCM/ICM],
-    keywords: ("Typst", "MCM/ICM", "bike sharing"),
+    title: [Bicycle Allocation Under Uncertain Morning Demand],
+    keywords: ("bike sharing", "robust optimization", "inventory allocation"),
   ),
   layout: (
     paper-size: "us-letter", // or "a4"

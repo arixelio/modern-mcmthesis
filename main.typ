@@ -8,19 +8,16 @@
   ai-report: tools,
 )
 
-// Replace the tutorial one chapter at a time.
 #include "sections/introduction.typ"
 #include "sections/assumptions.typ"
 #include "sections/notations.typ"
+#pagebreak(weak: true)
 #include "sections/model.typ"
+#include "sections/results.typ"
+#pagebreak(weak: true)
 #include "sections/sensitivity.typ"
 #include "sections/evaluation.typ"
 #include "sections/conclusion.typ"
 
-// Optional correspondence.
-// #include "sections/memo.typ"
-// #include "sections/letter.typ"
-
 #bibliography("references.bib", style: "ieee")
 #ai-references()
-#include "sections/appendix.typ"

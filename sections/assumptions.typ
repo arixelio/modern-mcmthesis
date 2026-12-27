@@ -1,28 +1,9 @@
-#import "../template/guide.typ": source
+= Data and assumptions
 
-= Assumptions
+== Operating conditions
 
-Import each helper in the chapter that uses it. Parentheses hold arguments
-and brackets hold content. The template numbers each assumption and places
-its reason below it. Add a label in angle brackets and cite it with `@`.
-#source(read("assumptions.typ"))
-// demo
-#import "../imports.typ": assumption
-#assumption(
-  title: [One pickup window],
-  reason: [All rides last longer than the window.],
-)[No bike returns before the rush ends.] <no-return>
+All quantities describe a hypothetical morning peak. Stations A and B open with 12 and 28 bicycles, respectively, before redistribution. Both stations have space for the planned deliveries. The truck makes one trip from B to A and carries at most ten bicycles.
 
-Under @no-return, each bike serves at most one rider.
-// demo
+== Demand assumptions
 
-== A bound
-
-State an upper bound with `theorem` and explain it with `proof`.
-The template numbers theorems by chapter and supplies the end mark.
-#source(read("assumptions.typ"), index: 1)
-// demo
-#import "../imports.typ": theorem, proof
-#theorem[At most 12 riders can get a bike.] <bound>
-#proof[There are 12 bikes and no returns.]
-// demo
+Each of the 40 riders requests one bicycle at a fixed station. Between 14 and 26 riders choose A. The others choose B. No bicycle returns before the last pickup, and riders who find an empty station leave the system.

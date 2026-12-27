@@ -1,14 +1,14 @@
 # Modern MCMThesis
 
-Compile [main.typ](main.typ) at the repository root to read an English MCM/ICM tutorial. It asks how many bikes to move between two stations and pairs Typst source with the resulting equations, tables, figures and code listings. Both the checkout and the offline ZIP compile without a registry connection.
+[main.typ](main.typ) contains an English modeling paper on allocating bicycles between two stations under uncertain demand. The study uses hypothetical data. The team number and problem letter are placeholders. Both the checkout and the offline ZIP compile without a registry connection.
 
 ## Start writing
 
 For a clean project, run `python3 -B template/scripts/package.py blank my-paper` or `just blank` from the repository. Open the new directory as your workspace. It includes a local library, draft configuration, empty summary and introduction, with no sample data. Existing directories are never overwritten.
 
-To explore the tutorial, stay in this repository. Run `python3 -B template/scripts/paper.py build` to create `output/draft/main.pdf` and its parent directory. In an editor, preview `main.typ` to see the full layout.
+Run `python3 -B template/scripts/paper.py build` to create `output/draft/main.pdf` and its parent directory. In an editor, preview `main.typ` to see the full layout.
 
-The example uses [STIX Two Text and Math](https://github.com/stipub/stixfonts) and [Liberation Sans and Mono](https://github.com/liberationfonts/liberation-fonts), both under the SIL Open Font License. For bundled fonts only, comment out the active `fonts` block in `config.typ`. Create the preview directory, then compile once or watch for changes.
+The paper uses [STIX Two Text and Math](https://github.com/stipub/stixfonts) and [Liberation Sans and Mono](https://github.com/liberationfonts/liberation-fonts), both under the SIL Open Font License. For bundled fonts only, comment out the active `fonts` block in `config.typ`. Create the preview directory, then compile once or watch for changes.
 
 ```sh
 mkdir -p output/draft
@@ -18,17 +18,9 @@ typst watch main.typ output/draft/main.pdf
 
 1. Set the year, team, problem, title and keywords in [config.typ](config.typ). Quote the team number to preserve leading zeros.
 2. Replace [sections/summary.typ](sections/summary.typ) with your English summary. The template adds its heading, keywords, page headers and table of contents.
-3. Arrange chapters in [main.typ](main.typ). To start small, keep one chapter, comment out the bibliography and appendix, then replace that chapter with the snippet below. The tutorial uses `template/guide.typ`, `#source` and `// demo` to display source. You can remove them with the sample text.
-4. Keep figures, data and code under [assets/](assets/). Paths resolve relative to the file using them. Add entries to [references.bib](references.bib), cite them with `@key` and include the bibliography once.
-5. Enable the memo, letter or appendix under [sections/](sections/) as needed. Record actual AI use in [ai-report.typ](sections/ai-report.typ), import and call `#ai-cite("id")` in the chapter and keep `#ai-references()` in the entry file.
-
-```typst
-#import "../imports.typ": assumption
-
-= Introduction
-#assumption[No bikes return during the morning rush.] <rush>
-Under @rush, each bike serves at most one rider.
-```
+3. Arrange chapters in [main.typ](main.typ). Create `assets/` for figures and data as needed.
+4. Add sources to [references.bib](references.bib) and cite them with `@raviv2013` or another entry key. The entry file formats references in IEEE style. See [results.typ](sections/results.typ) for section, table and figure references and [model.typ](sections/model.typ) for equation references.
+5. Record actual AI use in [ai-report.typ](sections/ai-report.typ), cite tools with `#ai-cite("id")` and keep `#ai-references()` in the entry file.
 
 ### Custom fonts
 
@@ -65,7 +57,7 @@ typst compile --package-path output/package/packages output/my-paper/main.typ
 ```
 
 - Tests require Python and Poppler.
-- `output/package/` contains the tutorial, two ZIPs, a staged package and checksums. Pass a fresh destination after `release` for further exports. The packager renders the thumbnail from page one. It skips hidden files, symlinks, caches and unsupported asset extensions. Review the asset types in [package.py](template/scripts/package.py) before distributing a project.
+- `output/package/` contains `paper.pdf`, two ZIPs, a staged package and checksums. Pass a fresh destination after `release` for further exports. The packager renders the thumbnail from page one. It skips hidden files, symlinks, caches and unsupported asset extensions. Review the asset types in [package.py](template/scripts/package.py) before distributing a project.
 - This package is unpublished. Use the local package path above for the regular ZIP and `typst init`. The offline ZIP includes `template/lib.typ`. To build it separately, run `python3 -B template/scripts/package.py offline output/paper.zip`.
 - The optional [Justfile](Justfile) includes `just build` and `just watch`. Both write `output/draft/main.pdf`. Git ignores the entire `output/` directory.
 

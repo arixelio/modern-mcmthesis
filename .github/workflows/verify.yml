@@ -23,7 +23,7 @@ jobs:
       - name: Prepare the disposable runner
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python3 -B template/scripts/verify.py
-      - name: Build the tutorial and packages
+      - name: Build the paper and packages
         if: github.event_name != 'pull_request' && matrix.typst == '0.15.1'
         run: |
           python3 -B template/scripts/package.py release
